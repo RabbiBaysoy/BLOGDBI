@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Entries</title>
+</head>
+<body>
+
+<h1>Blog Entries</h1>
+<a href="add.html">➕ Add Entry</a>
+
+<div id="entries"></div>
+
+<script>
+    fetch('/entries')
+        .then(res => res.json())
+        .then(data => {
+            const div = document.getElementById('entries');
+
+            data.forEach(entry => {
+                div.innerHTML += `
+        <hr>
+        <h2>${entry.title}</h2>
+        <p><b>Author:</b> ${entry.author.username}</p>
+        <p>${entry.description}</p>
+        <p>${entry.content.text}</p>
+        <p><b>Links:</b> ${entry.content.links}</p>
+        <p><b>Images count:</b> ${entry.content.images.length}</p>
+      `;
+            });
+        });
+</script>
+
+</body>
+</html>
