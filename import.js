@@ -1,3 +1,5 @@
+use Blog
+
 
 db.users.insertMany([
 {username:"admin",firstName:"Admin",lastName:"Root",email:"admin@mail.com",password:"123"},
