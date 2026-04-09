@@ -1,0 +1,44 @@
+@startuml Blog_Database_ERD
+
+!theme plain
+skinparam linetype ortho
+
+entity "Users" as users {
+  * _id : ObjectId <<PK>>
+  --
+  * username : String <<Unique>>
+  * firstName : String
+  * lastName : String
+  * email : String
+  * password : String
+}
+
+entity "Entries" as entries {
+  * _id : ObjectId <<PK>>
+  --
+  * title : String
+  * author : Object {username, lastName} <<FK>>
+  * category : String
+  * description : String
+  * creationDate : Date
+  * editDates : Array<Date>
+  * impressionCount : NumberLong
+  * content : Object {text, links, images}
+  * commentsAllowed : Boolean
+}
+
+entity "Comments" as comments {
+  * _id : ObjectId <<PK>>
+  --
+  * entryId : ObjectId <<FK>>
+  * username : String <<FK>>
+  * text : String
+  * createdAt : Date
+}
+
+' Relationships
+users ||--o{ entries : "writes"
+users ||--o{ comments : "posts"
+entries ||--o{ comments : "contains"
+
+@enduml
